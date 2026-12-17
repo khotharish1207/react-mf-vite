@@ -1,0 +1,17 @@
+{
+  "name": "react-mf-vite",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "concurrently -n HOST,PRODUCTS,CART,PROFILE -c blue,green,yellow,magenta \"npm run dev --prefix shell-app\" \"npm run dev --prefix products-app\" \"npm run dev --prefix cart-app\" \"npm run dev --prefix profile-app\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
