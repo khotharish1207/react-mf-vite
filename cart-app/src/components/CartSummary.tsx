@@ -10,7 +10,11 @@ interface CartItem extends CartEventDetail {
 }
 
 export default function CartSummary() {
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
+    return JSON.parse(
+      sessionStorage.getItem('micro-frontend-cart') || '[]'
+    );
+  });
 
   useEffect(() => {
     const handleAddToCart = (event: Event) => {
