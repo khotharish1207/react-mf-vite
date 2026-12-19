@@ -1,5 +1,7 @@
 import { createModuleFederationConfig } from "@module-federation/vite";
 
+import packageJson from "./package.json" with { type: "json" };
+
 export default createModuleFederationConfig({
   name: "shell",
 
@@ -23,7 +25,16 @@ export default createModuleFederationConfig({
     },
   },
 
-  shared: ["react", "react-dom"],
+  shared: {
+    react: {
+      singleton: true,
+      requiredVersion: packageJson.dependencies.react,
+    },
+    "react-dom": {
+      singleton: true,
+      requiredVersion: packageJson.dependencies["react-dom"],
+    },
+  },
 
   // Disable automatic remote type generation
   dts: false,
