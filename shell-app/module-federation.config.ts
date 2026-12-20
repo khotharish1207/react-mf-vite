@@ -5,6 +5,12 @@ import packageJson from "./package.json" with { type: "json" };
 export default createModuleFederationConfig({
   name: "shell",
 
+  filename: "remoteEntry.js",
+
+  exposes: {
+    "./store": "./src/store/cartStore.ts",
+  },
+
   remotes: {
     products: {
       type: "module",

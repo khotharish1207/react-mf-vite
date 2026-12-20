@@ -1,40 +1,36 @@
-import {
-  CART_ADD_EVENT,
-  type CartEventDetail,
-} from '../types/cart';
+import { useCartStore } from 'shell/store';
 
-const products: CartEventDetail[] = [
-  { id: 1, name: 'Laptop', price: 75000 },
-  { id: 2, name: 'Smartphone', price: 35000 },
-  { id: 3, name: 'Headphones', price: 5000 },
+const products = [
+  { id: 1, name: 'Laptop', price: 65000 },
+  { id: 2, name: 'Headphones', price: 2500 },
+  { id: 3, name: 'Keyboard', price: 1800 },
 ];
 
-export default function ProductList() {
-  const addToCart = (product: CartEventDetail) => {
-    window.dispatchEvent(
-      new CustomEvent<CartEventDetail>(CART_ADD_EVENT, {
-        detail: product,
-      })
-    );
-  };
+const App = () => {
+  const addToCart = useCartStore(
+    (state) => state.addToCart
+  );
 
   return (
     <section>
       <h2>Products</h2>
 
-      {products.map((product) => (
-        <article key={product.id}>
-          <h3>{product.name}</h3>
+      <div className="products-list">
+        {products.map((product) => (
+          <div key={product.id} className="product-card">
+            <h3>{product.name}</h3>
+            <p>₹{product.price.toLocaleString('en-IN')}</p>
 
-          <p>
-            ₹{product.price.toLocaleString('en-IN')}
-          </p>
-
-          <button onClick={() => addToCart(product)}>
-            Add to Cart
-          </button>
-        </article>
-      ))}
+            <button
+              onClick={() => addToCart(product)}
+            >
+              Add to Cart
+            </button>
+          </div>
+        ))}
+      </div>
     </section>
   );
-}
+};
+
+export default App;
