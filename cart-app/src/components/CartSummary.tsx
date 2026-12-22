@@ -1,6 +1,9 @@
 import { useCartStore } from 'shell/store';
+import { useAuthStore } from 'shell/auth';
 
 const App = () => {
+  const user = useAuthStore((state) => state.user);
+
   const items = useCartStore((state) => state.items);
   const removeFromCart = useCartStore(
     (state) => state.removeFromCart
@@ -22,6 +25,7 @@ const App = () => {
   return (
     <section>
       <h2>Shopping Cart</h2>
+      <p>Cart for: {user?.name}</p>
 
       {items.length === 0 ? (
         <p>Your cart is empty.</p>

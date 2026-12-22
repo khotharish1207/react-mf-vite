@@ -1,22 +1,41 @@
-import {
-    createBrowserRouter,
-} from 'react-router-dom';
+
+import { createBrowserRouter } from 'react-router-dom';
 
 import Layout from './components/Layout';
+import ProtectedRoute from './components/ProtectedRoute';
 
-import Home from './pages/Home';
+import LoginPage from './pages/LoginPage';
+import UnauthorizedPage from './pages/UnauthorizedPage';
+
+import HomePage from './pages/Home';
 import ProductsPage from './pages/ProductsPage';
 import CartPage from './pages/CartPage';
 import ProfilePage from './pages/ProfilePage';
 
+function AdminPage() {
+    return <h2>Admin Dashboard - Restricted Access</h2>;
+}
+
 export const router = createBrowserRouter([
     {
+        path: '/login',
+        element: <LoginPage />,
+    },
+    {
+        path: '/unauthorized',
+        element: <UnauthorizedPage />,
+    },
+    {
         path: '/',
-        element: <Layout />,
+        element: (
+            <ProtectedRoute>
+                <Layout />
+            </ProtectedRoute>
+        ),
         children: [
             {
                 index: true,
-                element: <Home />,
+                element: <HomePage />,
             },
             {
                 path: 'products',
@@ -31,8 +50,12 @@ export const router = createBrowserRouter([
                 element: <ProfilePage />,
             },
             {
-                path: '*',
-                element: <h2>404 - Page Not Found</h2>,
+                path: 'admin',
+                element: (
+                    <ProtectedRoute requiredRole="admin">
+                        <AdminPage />
+                    </ProtectedRoute>
+                ),
             },
         ],
     },

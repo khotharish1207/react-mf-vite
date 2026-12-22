@@ -1,39 +1,73 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useAuthStore } from '../store/authStore';
+import styles from './Layout.module.css';
 
+function Layout() {
+  const user = useAuthStore((state) => state.user);
+  const logout = useAuthStore((state) => state.logout);
+  const navigate = useNavigate();
 
-export default function Layout() {
-  
-    return (
-        <div className="app">
-            <header>
-                <h1>Micro Frontend Store</h1>
+  const handleLogout = () => {
+    logout();
+    navigate('/login', { replace: true });
+  };
 
-                <nav>
-                    <NavLink to="/" end>
-                        Home
-                    </NavLink>
+  return (
+    <div className={styles.layout}>
+      <header className={styles.header}>
+        <h2 className={styles.brand}>Micro Frontends</h2>
 
-                    <NavLink to="/products">
-                        Products
-                    </NavLink>
+        <nav className={styles.navigation}>
+          <NavLink
+            to="/products"
+            className={({ isActive }) => isActive ? styles.active : ''}
+          >
+            Products
+          </NavLink>
 
-                    <NavLink to="/cart">
-                        Cart
-                    </NavLink>
+          <NavLink
+            to="/cart"
+            className={({ isActive }) => isActive ? styles.active : ''}
+          >
+            Cart
+          </NavLink>
 
-                    <NavLink to="/profile">
-                        Profile
-                    </NavLink>
-                </nav>
-            </header>
+          <NavLink
+            to="/profile"
+            className={({ isActive }) => isActive ? styles.active : ''}
+          >
+            Profile
+          </NavLink>
 
-            <main>
-                <Outlet />
-            </main>
+          {user?.role === 'admin' && (
+            <NavLink
+              to="/admin"
+              className={({ isActive }) => isActive ? styles.active : ''}
+            >
+              Admin
+            </NavLink>
+          )}
+        </nav>
 
-            <footer>
-                <p>Built with React, TypeScript and Module Federation</p>
-            </footer>
+        <div className={styles.userSection}>
+          <span>
+            {user?.name} ({user?.role})
+          </span>
+
+          <button
+            className={styles.logoutButton}
+            onClick={handleLogout}
+          >
+            Logout
+          </button>
         </div>
-    );
+      </header>
+
+      <main className={styles.main}>
+        <Outlet />
+      </main>
+    </div>
+  );
 }
+
+export default Layout;

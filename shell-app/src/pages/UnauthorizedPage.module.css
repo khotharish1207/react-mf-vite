@@ -1,0 +1,57 @@
+
+.unauthorizedPage {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #f8fafc;
+}
+
+.content {
+  max-width: 480px;
+  text-align: center;
+  padding: 40px 30px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.errorCode {
+  margin: 0;
+  color: #dc2626;
+  font-size: 64px;
+  font-weight: 800;
+}
+
+.heading {
+  margin: 12px 0;
+  color: #1e293b;
+  font-size: 24px;
+}
+
+.description {
+  margin-bottom: 24px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.homeLink {
+  display: inline-block;
+  padding: 11px 20px;
+  color: #ffffff;
+  background: #2563eb;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.homeLink:hover {
+  background: #1d4ed8;
+}
+
+.homeLink:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}

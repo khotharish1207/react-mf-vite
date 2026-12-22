@@ -1,6 +1,6 @@
 import { createModuleFederationConfig } from "@module-federation/vite";
 
-import packageJson from "./package.json" with { type: 'json' };
+import packageJson from "./package.json" with { type: "json" };
 
 export default createModuleFederationConfig({
   name: "profile",
@@ -8,6 +8,14 @@ export default createModuleFederationConfig({
 
   exposes: {
     "./ProfileCard": "./src/components/ProfileCard.tsx",
+  },
+
+  remotes: {
+    shell: {
+      type: "module",
+      name: "shell-app",
+      entry: "http://localhost:5000/remoteEntry.js",
+    },
   },
 
   shared: {

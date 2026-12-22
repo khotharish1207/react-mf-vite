@@ -1,4 +1,5 @@
 import { useCartStore } from 'shell/store';
+import { useAuthStore } from 'shell/auth';
 
 const products = [
   { id: 1, name: 'Laptop', price: 65000 },
@@ -11,9 +12,13 @@ const App = () => {
     (state) => state.addToCart
   );
 
+  const user = useAuthStore((state: any) => state.user);
+
   return (
     <section>
       <h2>Products</h2>
+
+      <p>Welcome, {user?.name}</p>
 
       <div className="products-list">
         {products.map((product) => (

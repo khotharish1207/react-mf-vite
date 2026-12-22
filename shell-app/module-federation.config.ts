@@ -9,6 +9,7 @@ export default createModuleFederationConfig({
 
   exposes: {
     "./store": "./src/store/cartStore.ts",
+    './auth': './src/store/authStore.ts',
   },
 
   remotes: {
