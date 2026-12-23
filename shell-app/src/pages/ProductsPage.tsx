@@ -1,13 +1,15 @@
 import { lazy, Suspense } from 'react';
+import ErrorBoundary from '../components/ErrorBoundary';
+import RemoteLoading from '../components/RemoteLoading';
 
-const ProductList = lazy(
-    () => import('products/ProductList')
-);
+const ProductsApp = lazy(() => import('products/ProductList'));
 
 export default function ProductsPage() {
     return (
-        <Suspense fallback={<p>Loading Products...</p>}>
-            <ProductList />
-        </Suspense>
+        <ErrorBoundary remoteName="Products">
+            <Suspense fallback={<RemoteLoading remoteName="Products" />}>
+                <ProductsApp />
+            </Suspense>
+        </ErrorBoundary>
     );
 }

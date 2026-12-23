@@ -1,13 +1,16 @@
-import { lazy, Suspense } from 'react';
 
-const CartSummary = lazy(
-    () => import('cart/CartSummary')
-);
+import { lazy, Suspense } from 'react';
+import ErrorBoundary from '../components/ErrorBoundary';
+import RemoteLoading from '../components/RemoteLoading';
+
+const CartApp = lazy(() => import('cart/CartSummary'));
 
 export default function CartPage() {
     return (
-        <Suspense fallback={<p>Loading Cart...</p>}>
-            <CartSummary />
-        </Suspense>
+        <ErrorBoundary remoteName="Cart">
+            <Suspense fallback={<RemoteLoading remoteName="Cart" />}>
+                <CartApp />
+            </Suspense>
+        </ErrorBoundary>
     );
 }
