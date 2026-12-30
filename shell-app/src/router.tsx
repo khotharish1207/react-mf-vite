@@ -1,5 +1,5 @@
 
-import { createBrowserRouter } from 'react-router-dom';
+import { createHashRouter } from 'react-router-dom';
 
 import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -16,7 +16,7 @@ function AdminPage() {
     return <h2>Admin Dashboard - Restricted Access</h2>;
 }
 
-export const router = createBrowserRouter([
+export const router = createHashRouter([
     {
         path: '/login',
         element: <LoginPage />,

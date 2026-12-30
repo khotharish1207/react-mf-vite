@@ -1,30 +1,39 @@
+
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import { federation } from "@module-federation/vite";
-import mfConfig from "./module-federation.config.ts";
+import { createMfConfig } from "./module-federation.config.ts";
 
-// https://vite.dev/config/
-export default defineConfig({
-  base: "/react-mf-vite/cart/",
+export default defineConfig(({ mode }) => {
+  const env = {
+    ...loadEnv(mode, process.cwd(), ""),
+    MODE: mode,
+  };
 
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: "serve",
-  },
-  plugins: [react(), federation(mfConfig)],
+  const mfConfig = createMfConfig(env);
 
-  server: {
-    port: 5002,
-    strictPort: true,
-    origin: "http://localhost:5002",
-  },
+  return {
+    base: "/react-mf-vite/cart/",
 
-  preview: {
-    port: 5002,
-    strictPort: true,
-  },
+    devtools: {
+      apply: "serve",
+    },
 
-  build: {
-    target: "chrome89",
-  },
+    plugins: [react(), federation(mfConfig)],
+
+    server: {
+      port: 5002,
+      strictPort: true,
+      origin: "http://localhost:5002",
+    },
+
+    preview: {
+      port: 5002,
+      strictPort: true,
+    },
+
+    build: {
+      target: "chrome89",
+    },
+  };
 });

@@ -1,33 +1,43 @@
-import { createModuleFederationConfig } from "@module-federation/vite";
 
+import { createModuleFederationConfig } from "@module-federation/vite";
 import packageJson from "./package.json" with { type: "json" };
 
-export default createModuleFederationConfig({
-  name: "products",
-  filename: "remoteEntry.js",
+export const createMfConfig = (env: Record<string, string>) => {
+  const shellEntry =
+    env.SHELL_REMOTE_ENTRY ||
+    "http://localhost:5000/remoteEntry.js";
 
-  exposes: {
-    "./ProductList": "./src/components/ProductList.tsx",
-  },
+  if (env.MODE === "production" && !env.SHELL_REMOTE_ENTRY) {
+    throw new Error("Missing required environment variable: SHELL_REMOTE_ENTRY");
+  }
 
-  remotes: {
-    shell: {
-      type: "module",
-      name: "shell-app",
-      entry: "http://localhost:5000/remoteEntry.js",
+  return createModuleFederationConfig({
+    name: "products",
+    filename: "remoteEntry.js",
+
+    exposes: {
+      "./ProductList": "./src/components/ProductList.tsx",
     },
-  },
 
-  shared: {
-    react: {
-      singleton: true,
-      requiredVersion: packageJson.dependencies.react,
+    remotes: {
+      shell: {
+        type: "module",
+        name: "shell",
+        entry: shellEntry,
+      },
     },
-    "react-dom": {
-      singleton: true,
-      requiredVersion: packageJson.dependencies["react-dom"],
-    },
-  },
 
-  dts: false,
-});
+    shared: {
+      react: {
+        singleton: true,
+        requiredVersion: packageJson.dependencies.react,
+      },
+      "react-dom": {
+        singleton: true,
+        requiredVersion: packageJson.dependencies["react-dom"],
+      },
+    },
+
+    dts: false,
+  });
+};

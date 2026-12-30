@@ -34,6 +34,8 @@ jobs:
           npm ci
           # npm run test:run --if-present
           npm run build
+        env:
+          SHELL_REMOTE_ENTRY: https://khotharish1207.github.io/react-mf-vite/shell/remoteEntry.js
 
       - name: Build Cart Remote
         working-directory: cart-app
@@ -41,6 +43,8 @@ jobs:
           npm ci
           # npm run test:run --if-present
           npm run build
+        env:
+          SHELL_REMOTE_ENTRY: https://khotharish1207.github.io/react-mf-vite/shell/remoteEntry.js
 
       - name: Build Profile Remote
         working-directory: profile-app
@@ -48,6 +52,8 @@ jobs:
           npm ci
           # npm run test:run --if-present
           npm run build
+        env:
+          SHELL_REMOTE_ENTRY: https://khotharish1207.github.io/react-mf-vite/shell/remoteEntry.js
 
       - name: Build Shell App
         working-directory: shell-app

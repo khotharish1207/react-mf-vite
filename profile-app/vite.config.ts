@@ -1,30 +1,39 @@
+
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import { federation } from "@module-federation/vite";
-import mfConfig from "./module-federation.config.ts";
+import { createMfConfig } from "./module-federation.config.ts";
 
-// https://vite.dev/config/
-export default defineConfig({
-  base: "/react-mf-vite/profile/",
+export default defineConfig(({ mode }) => {
+  const env = {
+    ...loadEnv(mode, process.cwd(), ""),
+    MODE: mode,
+  };
 
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: "serve",
-  },
-  plugins: [react(), federation(mfConfig)],
+  const mfConfig = createMfConfig(env);
 
-  server: {
+  return {
+    base: "/react-mf-vite/profile/",
+
+    devtools: {
+      apply: "serve",
+    },
+
+    plugins: [react(), federation(mfConfig)],
+
+    server: {
     port: 5003,
-    strictPort: true,
+      strictPort: true,
     origin: "http://localhost:5003",
-  },
+    },
 
-  preview: {
+    preview: {
     port: 5003,
-    strictPort: true,
-  },
+      strictPort: true,
+    },
 
-  build: {
-    target: "chrome89",
-  },
+    build: {
+      target: "chrome89",
+    },
+  };
 });
