@@ -12,7 +12,8 @@ const PRODUCTS = [
   { id: 3, name: "Keyboard", price: 1800 },
 ];
 
-async function fetchProducts(): Promise<Product[]> {
+
+export async function fetchProducts(): Promise<Product[]> {
   // Simulate network latency
   return await new Promise((resolve) => setTimeout(() => resolve(PRODUCTS), 1000));
 

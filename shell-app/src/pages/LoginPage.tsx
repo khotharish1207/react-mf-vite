@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Navigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 
 import styles from './LoginPage.module.css';
@@ -15,8 +15,7 @@ function LoginPage() {
     const [error, setError] = useState('');
 
     if (user) {
-        navigate('/products', { replace: true });
-        return null;
+       return <Navigate to="/products" replace />;
     }
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
