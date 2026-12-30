@@ -52,11 +52,10 @@ jobs:
       - name: Build Shell App
         working-directory: shell-app
         run: |
-          npm ci
-          # npm run test:run --if-present
-          npm run build
+          npm ci --include=dev
+          # npm run test:run
+          NODE_ENV=production npm run build
         env:
-          NODE_ENV: production
           PRODUCTS_REMOTE_ENTRY: https://khotharish1207.github.io/react-mf-vite/products/remoteEntry.js
           CART_REMOTE_ENTRY: https://khotharish1207.github.io/react-mf-vite/cart/remoteEntry.js
           PROFILE_REMOTE_ENTRY: https://khotharish1207.github.io/react-mf-vite/profile/remoteEntry.js
