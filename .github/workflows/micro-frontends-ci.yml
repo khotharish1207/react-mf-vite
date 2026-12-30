@@ -1,0 +1,59 @@
+name: Micro Frontends CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build ${{ matrix.app }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - shell-app
+          - products-app
+          - cart-app
+          - profile-app
+
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ matrix.app }}/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests
+        run: npm run test:run --if-present
+
+      - name: Build application
+        run: npm run build
+        env:
+          NODE_ENV: production
+          PRODUCTS_REMOTE_ENTRY: ${{ vars.PRODUCTS_REMOTE_ENTRY }}
+          CART_REMOTE_ENTRY: ${{ vars.CART_REMOTE_ENTRY }}
+          PROFILE_REMOTE_ENTRY: ${{ vars.PROFILE_REMOTE_ENTRY }}
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-build
+          path: ${{ matrix.app }}/dist
+          if-no-files-found: error

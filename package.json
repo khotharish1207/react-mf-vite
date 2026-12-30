@@ -4,8 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "concurrently -n HOST,PRODUCTS,CART,PROFILE -c blue,green,yellow,magenta \"npm run dev --prefix shell-app\" \"npm run dev --prefix products-app\" \"npm run dev --prefix cart-app\" \"npm run dev --prefix profile-app\""
+    "dev": "concurrently -n HOST,PRODUCTS,CART,PROFILE -c blue,green,yellow,magenta \"npm run dev --prefix shell-app\" \"npm run dev --prefix products-app\" \"npm run dev --prefix cart-app\" \"npm run dev --prefix profile-app\"",
+    "build:all": "npm run build --prefix shell-app && npm run build --prefix products-app && npm run build --prefix cart-app && npm run build --prefix profile-app",
+    "test:all": "npm run test:run --prefix shell-app && npm run test:run --prefix products-app && npm run test:run --prefix cart-app && npm run test:run --prefix profile-app"
   },
   "keywords": [],
   "author": "",
