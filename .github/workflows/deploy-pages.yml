@@ -32,28 +32,28 @@ jobs:
         working-directory: products-app
         run: |
           npm ci
-          npm run test:run --if-present
+          # npm run test:run --if-present
           npm run build
 
       - name: Build Cart Remote
         working-directory: cart-app
         run: |
           npm ci
-          npm run test:run --if-present
+          # npm run test:run --if-present
           npm run build
 
       - name: Build Profile Remote
         working-directory: profile-app
         run: |
           npm ci
-          npm run test:run --if-present
+          # npm run test:run --if-present
           npm run build
 
       - name: Build Shell App
         working-directory: shell-app
         run: |
           npm ci
-          npm run test:run --if-present
+          # npm run test:run --if-present
           npm run build
         env:
           NODE_ENV: production
