@@ -5,6 +5,8 @@ import mfConfig from "./module-federation.config.ts";
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: "/react-mf-vite/profile/",
+
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: "serve",

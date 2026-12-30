@@ -15,6 +15,8 @@ export default defineConfig(({ mode }) => {
   const mfConfig = createMfConfig(env);
 
   return {
+    base: "/react-mf-vite/shell/",
+
     devtools: {
       apply: "serve",
     },
